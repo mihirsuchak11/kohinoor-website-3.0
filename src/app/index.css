@@ -45,10 +45,30 @@
   gap: 2rem;
   padding: 1rem;
 }
+.hero .hero-content .hero-header {
+  font-family: "DM Mono" !important;
+  text-transform: capitalize !important;
+  font-style: italic !important;
+}
+
+.hero .hero-content .hero-header.first-part {
+  max-width: 703px;
+  margin: 0 auto;
+}
+.hero .hero-content .hero-header.second-part {
+  border-bottom: 1px solid var(--base-100);
+  padding-bottom: 36px;
+}
 
 .hero .hero-tagline {
-  width: 40%;
   color: var(--base-200);
+  font-size: 2.5rem;
+}
+
+.hero .hero-tagline .line {
+  font-size: 1.5rem !important;
+  font-weight: 300;
+  letter-spacing: 1px;
 }
 
 .hero .hero-stats {

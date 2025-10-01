@@ -1,6 +1,6 @@
 "use client";
-import "./index.css";
-import "./preloader.css";
+import "../index.css";
+import "../preloader.css";
 import { useRef, useState, useEffect } from "react";
 
 import gsap from "gsap";
@@ -21,9 +21,10 @@ let isInitialLoad = true;
 gsap.registerPlugin(ScrollTrigger, CustomEase);
 CustomEase.create("hop", "0.9, 0, 0.1, 1");
 
-export default function Home() {
+export default function HomepageTemplate({ entries }) {
   const tagsRef = useRef(null);
-  const [showPreloader, setShowPreloader] = useState(isInitialLoad);
+
+  const [showPreloader] = useState(isInitialLoad);
   const [loaderAnimating, setLoaderAnimating] = useState(false);
   const lenis = useLenis();
 
@@ -160,6 +161,10 @@ export default function Home() {
     { scope: tagsRef }
   );
 
+  const { items = [] } = entries?.[0] ?? {};
+  const { title = "", subTitle = "" } =
+    items?.find((item) => item?.id === "homepage-hero") ?? {};
+
   return (
     <>
       {showPreloader && (
@@ -171,11 +176,11 @@ export default function Home() {
           <div className="intro-logo">
             <div className="word" id="word-1">
               <h1>
-                <span>Terrene</span>
+                <span>Kohinoor</span>
               </h1>
             </div>
             <div className="word" id="word-2">
-              <h1>Balance</h1>
+              <h1>Photography</h1>
             </div>
           </div>
           <div className="divider"></div>
@@ -234,17 +239,23 @@ export default function Home() {
         <div className="hero-gradient"></div>
         <div className="container">
           <div className="hero-content">
-            <div className="hero-header">
+            <div className="hero-header first-part">
               <Copy animateOnScroll={false} delay={showPreloader ? 10 : 0.85}>
-                <h1>Spaces that feel rooted, human, and quietly bold</h1>
+                <h1>
+                  <span className="font-anton">{title} </span>
+                </h1>
+              </Copy>
+            </div>
+            <div className="hero-header second-part">
+              <Copy animateOnScroll={false} delay={showPreloader ? 10 : 0.85}>
+                <h1>
+                  <span className="font-anton">Photography</span>
+                </h1>
               </Copy>
             </div>
             <div className="hero-tagline">
               <Copy animateOnScroll={false} delay={showPreloader ? 10.15 : 1}>
-                <p>
-                  At Terrene, we shape environments that elevate daily life,
-                  invite pause, and speak through texture and light.
-                </p>
+                <p>{subTitle}</p>
               </Copy>
             </div>
             <AnimatedButton
