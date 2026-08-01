@@ -46,4 +46,5 @@ export async function fetchEntries() {
 
   // Map each entry individually
   return res.items.map((entry) => mapEntryFields(entry));
+  console.log('testing')
 }
