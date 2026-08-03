@@ -41,9 +41,11 @@ export function mapEntryFields(entry) {
 
 export async function fetchEntries() {
   const res = await client.getEntries({ content_type: "page" });
+  const res = await client.getEntries({ content_type: "page" });
 
   if (!res.items || res.items.length === 0) return [];
 
   // Map each entry individually
   return res.items.map((entry) => mapEntryFields(entry));
+  console.log('testing')
 }
